@@ -1,0 +1,574 @@
+:root {
+  --bg-primary: #0f0f23;
+  --bg-secondary: #1a1a2e;
+  --bg-card: #16213e;
+  --bg-header: rgba(15, 15, 35, 0.95);
+  --text-primary: #ffffff;
+  --text-secondary: #b0b0b0;
+  --text-muted: #6b7280;
+  --accent-purple: #8B5CF6;
+  --accent-teal: #06D6A0;
+  --accent-cyan: #00D4FF;
+  --accent-pink: #EC4899;
+  
+  --glow-purple: 0 0 15px rgba(139, 92, 246, 0.5);
+  --glow-teal: 0 0 15px rgba(6, 214, 160, 0.3);
+  --glow-cyan: 0 0 15px rgba(0, 212, 255, 0.3);
+  
+  --shadow-lg: 0 10px 25px rgba(0, 0, 0, 0.5);
+  --shadow-xl: 0 20px 40px rgba(0, 0, 0, 0.3);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  line-height: 1.6;
+}
+
+.page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Хедер */
+.header {
+  background: var(--bg-header);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(139, 92, 246, 0.2);
+  position: fixed;
+  top: 0;
+  width: 100%;
+  z-index: 1000;
+}
+
+.header__container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 1rem 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.header__logo-text {
+  font-weight: bold;
+  font-size: 1.5rem;
+  background: linear-gradient(135deg, var(--accent-purple), var(--accent-cyan));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.header__nav {
+  display: flex;
+  gap: 2rem;
+}
+
+.header__nav-link {
+  color: var(--text-secondary);
+  text-decoration: none;
+  transition: color 0.3s;
+  position: relative;
+}
+
+.header__nav-link:hover {
+  color: var(--text-primary);
+}
+
+.header__nav-link_active {
+  color: var(--accent-purple);
+}
+
+.header__nav-link_active::after {
+  content: '';
+  position: absolute;
+  bottom: -5px;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: var(--accent-purple);
+  box-shadow: var(--glow-purple);
+}
+
+/* Основной контент */
+.main {
+  flex: 1;
+  margin-top: 80px;
+}
+
+/* Hero секция */
+.hero {
+  padding: 6rem 2rem;
+  background: var(--bg-primary);
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: 
+    radial-gradient(circle at 20% 80%, rgba(139, 92, 246, 0.1) 0%, transparent 50%),
+    radial-gradient(circle at 80% 20%, rgba(6, 214, 160, 0.1) 0%, transparent 50%),
+    radial-gradient(circle at 40% 40%, rgba(0, 212, 255, 0.05) 0%, transparent 50%);
+  z-index: 1;
+}
+
+.hero__container {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 4rem;
+  align-items: center;
+  position: relative;
+  z-index: 2;
+}
+
+.hero__content {
+  z-index: 2;
+}
+
+.hero__title {
+  font-size: 4rem;
+  font-weight: 800;
+  margin-bottom: 1.5rem;
+  line-height: 1.1;
+}
+
+.hero__title-line {
+  display: block;
+}
+
+.hero__title-line_accent {
+  background: linear-gradient(135deg, var(--accent-purple), var(--accent-teal));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  position: relative;
+}
+
+.hero__title-line_accent::after {
+  content: '';
+  position: absolute;
+  bottom: -5px;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: linear-gradient(135deg, var(--accent-purple), var(--accent-teal));
+  box-shadow: var(--glow-purple);
+}
+
+.hero__subtitle {
+  font-size: 1.5rem;
+  color: var(--text-secondary);
+  margin-bottom: 3rem;
+  font-weight: 300;
+}
+
+.hero__contacts {
+  display: flex;
+  gap: 1.5rem;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.hero__tg-link {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1rem 2rem;
+  background: var(--bg-card);
+  border: 2px solid rgba(139, 92, 246, 0.3);
+  border-radius: 15px;
+  color: var(--text-primary);
+  text-decoration: none;
+  transition: all 0.3s;
+  font-weight: 600;
+  backdrop-filter: blur(10px);
+}
+
+.hero__tg-link:hover {
+  border-color: var(--accent-purple);
+  box-shadow: var(--glow-purple);
+  transform: translateY(-2px);
+}
+
+.hero__tg-icon {
+  font-size: 1.2rem;
+}
+
+.hero__connect-btn {
+  padding: 1rem 2rem;
+  background: linear-gradient(135deg, var(--accent-purple), var(--accent-cyan));
+  border: none;
+  border-radius: 15px;
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s;
+  text-decoration: none;
+  display: inline-block;
+  text-align: center;
+  backdrop-filter: blur(10px);
+  position: relative;
+  overflow: hidden;
+}
+
+.hero__connect-btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+  transition: left 0.5s;
+}
+
+.hero__connect-btn:hover::before {
+  left: 100%;
+}
+
+.hero__connect-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--glow-purple);
+}
+
+/* NFT аватар */
+.hero__visual {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2rem;
+}
+
+.hero__nft-avatar {
+  position: relative;
+}
+
+.nft-avatar {
+  position: relative;
+  width: 280px;
+  height: 280px;
+  border-radius: 25px;
+  overflow: hidden;
+  border: 3px solid rgba(139, 92, 246, 0.3);
+  box-shadow: var(--glow-purple);
+}
+
+.nft-avatar__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  position: relative;
+  z-index: 2;
+}
+
+.nft-avatar__glow {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 300px;
+  height: 300px;
+  background: linear-gradient(135deg, var(--accent-purple), var(--accent-cyan));
+  border-radius: 30px;
+  filter: blur(25px);
+  opacity: 0.6;
+  animation: pulse 3s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { 
+    opacity: 0.4;
+    transform: translate(-50%, -50%) scale(1);
+  }
+  50% { 
+    opacity: 0.8;
+    transform: translate(-50%, -50%) scale(1.05);
+  }
+}
+
+/* QR Code */
+.hero__qr {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+.qr-code {
+  text-align: center;
+  background: transparent;
+  padding: 1rem;
+  border-radius: 20px;
+  backdrop-filter: blur(10px);
+  border: 2px solid rgba(139, 92, 246, 0.2);
+}
+
+.qr-code__image {
+  width: 350px;
+  height: 350px;
+  border: 3px solid var(--accent-purple);
+  border-radius: 15px;
+  box-shadow: var(--glow-purple);
+  background: white;
+  padding: 10px;
+  transition: all 0.3s;
+}
+
+.qr-code__image:hover {
+  transform: scale(1.02);
+  box-shadow: 0 0 30px rgba(139, 92, 246, 0.8);
+}
+
+.qr-code__text {
+  margin-top: 1rem;
+  font-size: 1.1rem;
+  color: var(--text-primary);
+  font-weight: 600;
+  background: linear-gradient(135deg, var(--accent-purple), var(--accent-teal));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Крипто-статистика */
+.crypto-stats {
+  padding: 4rem 2rem;
+  background: var(--bg-secondary);
+  position: relative;
+}
+
+.crypto-stats::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--accent-purple), transparent);
+}
+
+.crypto-stats__container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.crypto-stats__title {
+  text-align: center;
+  font-size: 2.5rem;
+  margin-bottom: 3rem;
+  color: var(--text-primary);
+  font-weight: 700;
+}
+
+.crypto-stats__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 2rem;
+}
+
+.crypto-stat {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 2rem;
+  background: var(--bg-card);
+  border-radius: 20px;
+  border: 2px solid rgba(139, 92, 246, 0.1);
+  transition: all 0.3s;
+  backdrop-filter: blur(10px);
+}
+
+.crypto-stat:hover {
+  border-color: var(--accent-purple);
+  box-shadow: var(--glow-purple);
+  transform: translateY(-8px);
+}
+
+.crypto-stat__icon {
+  font-size: 2.5rem;
+  width: 80px;
+  height: 80px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg-primary);
+  border-radius: 50%;
+  border: 2px solid rgba(139, 92, 246, 0.3);
+}
+
+.crypto-stat__info {
+  flex: 1;
+}
+
+.crypto-stat__name {
+  font-size: 1rem;
+  color: var(--text-secondary);
+  margin-bottom: 0.5rem;
+  font-weight: 500;
+}
+
+.crypto-stat__price {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: var(--accent-teal);
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.crypto-stat__change {
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.crypto-stat__change_positive {
+  color: var(--accent-teal);
+}
+
+.crypto-stat__change_negative {
+  color: #EF4444;
+}
+
+/* Футер */
+.footer {
+  background: var(--bg-secondary);
+  border-top: 1px solid rgba(139, 92, 246, 0.2);
+  padding: 3rem 2rem;
+  position: relative;
+}
+
+.footer::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--accent-teal), transparent);
+}
+
+.footer__container {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.footer__copyright {
+  color: var(--text-secondary);
+  font-size: 1.1rem;
+}
+
+.footer__links {
+  display: flex;
+  gap: 2rem;
+}
+
+.footer__link {
+  color: var(--text-secondary);
+  text-decoration: none;
+  transition: all 0.3s;
+  font-size: 1.1rem;
+  font-weight: 500;
+  padding: 0.5rem 1rem;
+  border-radius: 10px;
+}
+
+.footer__link:hover {
+  color: var(--accent-purple);
+  background: rgba(139, 92, 246, 0.1);
+  transform: translateY(-2px);
+}
+
+/* Адаптивность */
+@media (max-width: 768px) {
+  .hero__container {
+    grid-template-columns: 1fr;
+    text-align: center;
+    gap: 3rem;
+  }
+  
+  .hero__title {
+    font-size: 2.8rem;
+  }
+  
+  .hero__contacts {
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  
+  .header__nav {
+    gap: 1rem;
+  }
+  
+  .hero__qr {
+    margin-top: 2rem;
+  }
+  
+  .qr-code__image {
+    width: 280px;
+    height: 280px;
+  }
+  
+  .footer__container {
+    flex-direction: column;
+    gap: 1.5rem;
+    text-align: center;
+  }
+  
+  .crypto-stat {
+    padding: 1.5rem;
+  }
+  
+  .hero {
+    padding: 4rem 2rem;
+  }
+  
+  .crypto-stats {
+    padding: 3rem 2rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero__title {
+    font-size: 2.2rem;
+  }
+  
+  .hero__subtitle {
+    font-size: 1.2rem;
+  }
+  
+  .hero__contacts {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  
+  .qr-code__image {
+    width: 250px;
+    height: 250px;
+  }
+  
+  .nft-avatar {
+    width: 220px;
+    height: 220px;
+  }
+  
+  .nft-avatar__glow {
+    width: 240px;
+    height: 240px;
+  }
+}

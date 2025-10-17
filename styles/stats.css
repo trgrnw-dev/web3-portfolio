@@ -1,0 +1,954 @@
+.stats-hero {
+    padding: 8rem 2rem 4rem;
+    background: var(--bg-primary);
+    position: relative;
+    overflow: hidden;
+}
+
+.stats-hero::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: 
+        radial-gradient(circle at 10% 20%, rgba(139, 92, 246, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 90% 80%, rgba(0, 212, 255, 0.1) 0%, transparent 50%);
+    z-index: 1;
+}
+
+.stats-hero__container {
+    max-width: 1200px;
+    margin: 0 auto;
+    text-align: center;
+    position: relative;
+    z-index: 2;
+}
+
+.stats-hero__title {
+    font-size: 3.5rem;
+    font-weight: 800;
+    margin-bottom: 1rem;
+    background: linear-gradient(135deg, var(--accent-purple), var(--accent-cyan));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.stats-hero__subtitle {
+    font-size: 1.3rem;
+    color: var(--text-secondary);
+    margin-bottom: 3rem;
+    font-weight: 300;
+}
+
+.wallet-address {
+    display: inline-flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem 2rem;
+    background: var(--bg-card);
+    border: 2px solid rgba(139, 92, 246, 0.3);
+    border-radius: 15px;
+    backdrop-filter: blur(10px);
+    max-width: 100%;
+    overflow: hidden;
+}
+
+.wallet-address__label {
+    color: var(--text-secondary);
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.wallet-address__value {
+    color: var(--text-primary);
+    font-family: 'Courier New', monospace;
+    font-size: 0.9rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.wallet-address__copy {
+    padding: 0.5rem 1rem;
+    background: var(--accent-purple);
+    border: none;
+    border-radius: 8px;
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+    white-space: nowrap;
+}
+
+.wallet-address__copy:hover {
+    background: var(--accent-cyan);
+    transform: translateY(-2px);
+}
+
+/* Основные метрики */
+.wallet-metrics {
+    padding: 3rem 2rem;
+    background: var(--bg-secondary);
+}
+
+.wallet-metrics__container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+}
+
+.metric-card {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    padding: 2rem;
+    background: var(--bg-card);
+    border-radius: 20px;
+    border: 2px solid rgba(139, 92, 246, 0.1);
+    transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    backdrop-filter: blur(10px);
+    position: relative;
+    overflow: hidden;
+}
+
+.metric-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+    transition: left 0.6s ease;
+}
+
+.metric-card:hover::before {
+    left: 100%;
+}
+
+.metric-card:hover {
+    border-color: var(--accent-purple);
+    box-shadow: 
+        0 20px 40px rgba(139, 92, 246, 0.15),
+        0 0 0 1px rgba(139, 92, 246, 0.1);
+    transform: translateY(-8px) scale(1.02);
+}
+
+.metric-card--highlight {
+    grid-column: 1 / -1;
+    background: linear-gradient(135deg, var(--bg-card), rgba(139, 92, 246, 0.05));
+    border: 2px solid rgba(139, 92, 246, 0.3);
+}
+
+.metric-card__icon {
+    font-size: 2.5rem;
+    width: 70px;
+    height: 70px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--bg-primary);
+    border-radius: 50%;
+    border: 2px solid rgba(139, 92, 246, 0.3);
+    flex-shrink: 0;
+    transition: all 0.3s ease;
+}
+
+.metric-card:hover .metric-card__icon {
+    transform: scale(1.1);
+    box-shadow: 0 0 20px rgba(139, 92, 246, 0.5);
+}
+
+.metric-card__content {
+    flex: 1;
+}
+
+.metric-card__value {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: var(--accent-teal);
+    margin-bottom: 0.25rem;
+    background: linear-gradient(135deg, var(--accent-teal), var(--accent-cyan));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.metric-card__usd {
+    font-size: 1rem;
+    color: var(--text-secondary);
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+}
+
+.metric-card__label {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+.metric-card__ratio {
+    font-size: 0.8rem;
+    color: var(--accent-teal);
+    font-weight: 600;
+    margin-top: 0.25rem;
+}
+
+.metric-card__sparkline {
+    width: 80px;
+    height: 30px;
+    opacity: 0.7;
+    transition: opacity 0.3s ease;
+}
+
+.metric-card:hover .metric-card__sparkline {
+    opacity: 1;
+}
+
+/* Улучшенные диаграммы */
+.charts-section {
+    padding: 4rem 2rem;
+    background: var(--bg-primary);
+}
+
+.charts-section__container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.charts-header {
+    text-align: center;
+    margin-bottom: 4rem;
+}
+
+.charts-header__title {
+    font-size: 3rem;
+    font-weight: 800;
+    margin-bottom: 1rem;
+    background: linear-gradient(135deg, var(--accent-purple), var(--accent-cyan));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.charts-header__subtitle {
+    color: var(--text-secondary);
+    font-size: 1.2rem;
+    font-weight: 300;
+}
+
+.charts-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(500px, 1fr));
+    gap: 3rem;
+}
+
+.chart-card {
+    padding: 2.5rem;
+    background: var(--bg-card);
+    border-radius: 25px;
+    border: 2px solid rgba(139, 92, 246, 0.1);
+    transition: all 0.4s ease;
+    backdrop-filter: blur(10px);
+    position: relative;
+    overflow: hidden;
+}
+
+.chart-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--accent-purple), var(--accent-cyan));
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.chart-card:hover::before {
+    opacity: 1;
+}
+
+.chart-card:hover {
+    border-color: var(--accent-purple);
+    box-shadow: 
+        0 25px 50px rgba(139, 92, 246, 0.15),
+        0 0 0 1px rgba(139, 92, 246, 0.1);
+    transform: translateY(-5px);
+}
+
+.chart-card__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+}
+
+.chart-card__title {
+    font-size: 1.5rem;
+    color: var(--text-primary);
+    font-weight: 700;
+}
+
+.chart-card__total,
+.chart-card__period {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    font-weight: 600;
+    background: rgba(139, 92, 246, 0.1);
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+}
+
+.advanced-pie-chart {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+.advanced-pie-chart__container {
+    position: relative;
+    width: 300px;
+    height: 300px;
+    margin: 0 auto;
+}
+
+.advanced-pie-chart__svg {
+    width: 100%;
+    height: 100%;
+    transform: rotate(-90deg);
+    filter: drop-shadow(0 0 20px rgba(139, 92, 246, 0.3));
+}
+
+.advanced-pie-chart__ring {
+    fill: none;
+    stroke-width: 2.5;
+    stroke-linecap: round;
+    transition: all 1.2s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    opacity: 0;
+    transform-origin: center;
+}
+
+.advanced-pie-chart__ring--total {
+    stroke: rgba(139, 92, 246, 0.2);
+    stroke-dasharray: 100 0;
+    animation: ringAppear 1.2s 0.2s forwards;
+}
+
+.advanced-pie-chart__ring--received {
+    stroke: var(--accent-purple);
+    stroke-dasharray: 0 100;
+    animation: ringAppear 1.2s 0.4s forwards;
+}
+
+.advanced-pie-chart__ring--balance {
+    stroke: var(--accent-teal);
+    stroke-dasharray: 0 100;
+    animation: ringAppear 1.2s 0.6s forwards;
+}
+
+.advanced-pie-chart__dot {
+    fill: currentColor;
+    opacity: 0;
+    animation: dotPulse 2s infinite;
+}
+
+.advanced-pie-chart__dot--balance {
+    color: var(--accent-teal);
+    animation-delay: 1s;
+}
+
+.advanced-pie-chart__dot--received {
+    color: var(--accent-purple);
+    animation-delay: 1.2s;
+}
+
+.advanced-pie-chart__center {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+}
+
+.advanced-pie-chart__main-value {
+    font-size: 1.8rem;
+    font-weight: 800;
+    color: var(--accent-teal);
+    margin-bottom: 0.25rem;
+    background: linear-gradient(135deg, var(--accent-teal), var(--accent-cyan));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.advanced-pie-chart__main-label {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+}
+
+.advanced-pie-chart__sub-value {
+    color: var(--text-secondary);
+    font-size: 0.8rem;
+    font-weight: 600;
+    opacity: 0.8;
+}
+
+.advanced-pie-chart__stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+}
+
+.advanced-pie-chart__stat {
+    text-align: center;
+    padding: 1.5rem;
+    background: rgba(139, 92, 246, 0.05);
+    border-radius: 15px;
+    border: 1px solid rgba(139, 92, 246, 0.1);
+    transition: all 0.3s ease;
+}
+
+.advanced-pie-chart__stat:hover {
+    background: rgba(139, 92, 246, 0.1);
+    transform: translateY(-2px);
+}
+
+.advanced-pie-chart__stat-value {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 0.25rem;
+}
+
+.advanced-pie-chart__stat-label {
+    color: var(--text-secondary);
+    font-size: 0.8rem;
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+}
+
+.advanced-pie-chart__stat-percent {
+    font-size: 0.9rem;
+    font-weight: 800;
+    color: var(--accent-purple);
+}
+
+/* Анимации для диаграмм */
+@keyframes ringAppear {
+    to {
+        opacity: 1;
+        stroke-dasharray: var(--target-array);
+    }
+}
+
+@keyframes dotPulse {
+    0%, 100% {
+        opacity: 0;
+        r: 0.8;
+    }
+    50% {
+        opacity: 1;
+        r: 1.2;
+    }
+}
+
+.advanced-activity-chart {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+.flow-section {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.flow-section__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.flow-section__title {
+    color: var(--text-primary);
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+.flow-section__value {
+    color: var(--text-secondary);
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.flow-section__bar {
+    height: 40px;
+    background: var(--bg-secondary);
+    border-radius: 10px;
+    position: relative;
+    overflow: hidden;
+}
+
+.flow-section__fill {
+    height: 100%;
+    border-radius: 10px;
+    transition: all 1.2s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    position: relative;
+}
+
+.flow-section--incoming .flow-section__fill {
+    background: linear-gradient(90deg, var(--accent-teal), var(--accent-cyan));
+    box-shadow: 0 0 20px rgba(6, 214, 160, 0.3);
+}
+
+.flow-section--outgoing .flow-section__fill {
+    background: linear-gradient(90deg, var(--accent-purple), var(--accent-pink));
+    box-shadow: 0 0 20px rgba(139, 92, 246, 0.3);
+}
+
+.flow-section--net .flow-section__fill {
+    background: linear-gradient(90deg, #00D4FF, #06D6A0);
+    box-shadow: 0 0 20px rgba(0, 212, 255, 0.3);
+}
+
+.flow-section__sparkline {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    gap: 3px;
+    align-items: center;
+}
+
+.sparkline-dot {
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.8);
+    transition: all 0.3s ease;
+}
+
+.sparkline-dot--peak {
+    height: 8px;
+    background: rgba(255, 255, 255, 1);
+}
+
+.flow-section__badge {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(255, 255, 255, 0.9);
+    color: var(--bg-primary);
+    padding: 0.25rem 0.5rem;
+    border-radius: 10px;
+    font-size: 0.7rem;
+    font-weight: 800;
+}
+
+.advanced-activity-chart__timeline {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding: 1rem 0;
+    position: relative;
+}
+
+.advanced-activity-chart__timeline::before {
+    content: '';
+    position: absolute;
+    top: 8px;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--accent-purple), var(--accent-cyan));
+    opacity: 0.3;
+}
+
+.timeline-marker {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    position: relative;
+    z-index: 2;
+}
+
+.timeline-marker__point {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--bg-secondary);
+    border: 2px solid var(--accent-purple);
+    transition: all 0.3s ease;
+}
+
+.timeline-marker:hover .timeline-marker__point {
+    background: var(--accent-purple);
+    transform: scale(1.2);
+    box-shadow: 0 0 15px var(--accent-purple);
+}
+
+.timeline-marker--current .timeline-marker__point {
+    background: var(--accent-teal);
+    border-color: var(--accent-teal);
+}
+
+.timeline-marker__label {
+    color: var(--text-secondary);
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-align: center;
+}
+
+.timeline-marker__date {
+    color: var(--text-primary);
+    font-size: 0.7rem;
+    font-weight: 500;
+    text-align: center;
+}
+
+/* Детальная статистика */
+.detailed-stats {
+    padding: 4rem 2rem;
+    background: var(--bg-secondary);
+}
+
+.detailed-stats__container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.detailed-stats__title {
+    font-size: 2.5rem;
+    text-align: center;
+    margin-bottom: 3rem;
+    color: var(--text-primary);
+    font-weight: 700;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5rem;
+}
+
+.stat-item {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    padding: 1.5rem;
+    background: var(--bg-card);
+    border-radius: 15px;
+    border: 2px solid rgba(139, 92, 246, 0.1);
+    transition: all 0.3s;
+    backdrop-filter: blur(10px);
+}
+
+.stat-item:hover {
+    border-color: var(--accent-purple);
+    box-shadow: var(--glow-purple);
+    transform: translateY(-3px);
+}
+
+.stat-item__icon {
+    font-size: 2rem;
+    width: 60px;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--bg-primary);
+    border-radius: 50%;
+    border: 2px solid rgba(139, 92, 246, 0.3);
+    flex-shrink: 0;
+}
+
+.stat-item__content {
+    flex: 1;
+}
+
+.stat-item__value {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 0.25rem;
+}
+
+.stat-item__usd {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    margin-bottom: 0.25rem;
+    font-weight: 500;
+}
+
+.stat-item__label {
+    color: var(--text-secondary);
+    font-size: 0.85rem;
+    font-weight: 500;
+}
+
+/* NFT Коллекции */
+.nft-collections {
+    padding: 4rem 2rem;
+    background: var(--bg-primary);
+}
+
+.nft-collections__container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.nft-collections__title {
+    font-size: 2.5rem;
+    text-align: center;
+    margin-bottom: 1rem;
+    color: var(--text-primary);
+    font-weight: 700;
+}
+
+.nft-collections__subtitle {
+    text-align: center;
+    color: var(--text-secondary);
+    font-size: 1.1rem;
+    margin-bottom: 3rem;
+    font-weight: 300;
+}
+
+.nft-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+}
+
+.nft-card {
+    background: var(--bg-card);
+    border-radius: 20px;
+    border: 2px solid rgba(139, 92, 246, 0.1);
+    overflow: hidden;
+    transition: all 0.3s;
+    backdrop-filter: blur(10px);
+}
+
+.nft-card:hover {
+    border-color: var(--accent-purple);
+    box-shadow: var(--glow-purple);
+    transform: translateY(-8px);
+}
+
+.nft-card__image-container {
+    position: relative;
+    width: 100%;
+    height: 280px;
+    overflow: hidden;
+    background: var(--bg-primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+}
+
+.nft-card__image-wrapper {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 15px;
+    overflow: hidden;
+}
+
+.nft-card__image {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    transition: transform 0.3s;
+    border-radius: 15px;
+}
+
+.nft-card:hover .nft-card__image {
+    transform: scale(1.05);
+}
+
+.nft-card__glow {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(135deg, rgba(139, 92, 246, 0.3), rgba(0, 212, 255, 0.3));
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+
+.nft-card:hover .nft-card__glow {
+    opacity: 1;
+}
+
+.nft-card__badge {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    background: var(--accent-purple);
+    color: white;
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.nft-card__content {
+    padding: 1.5rem;
+}
+
+.nft-card__title {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 0.5rem;
+}
+
+.nft-card__collection {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+}
+
+.nft-card__description {
+    color: var(--text-muted);
+    font-size: 0.8rem;
+    margin-bottom: 1rem;
+    font-weight: 400;
+}
+
+.nft-card__links {
+    display: flex;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+}
+
+.nft-card__link {
+    padding: 0.5rem 1rem;
+    background: var(--accent-purple);
+    color: white;
+    text-decoration: none;
+    border-radius: 8px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    transition: all 0.3s;
+    flex: 1;
+    text-align: center;
+    min-width: 120px;
+}
+
+.nft-card__link:hover {
+    background: var(--accent-cyan);
+    transform: translateY(-2px);
+}
+
+.nft-card__link--secondary {
+    background: transparent;
+    border: 2px solid var(--accent-purple);
+    color: var(--accent-purple);
+}
+
+.nft-card__link--secondary:hover {
+    background: var(--accent-purple);
+    color: white;
+}
+
+/* Адаптивность */
+@media (max-width: 768px) {
+    .stats-hero {
+        padding: 6rem 1rem 3rem;
+    }
+    
+    .stats-hero__title {
+        font-size: 2.5rem;
+    }
+    
+    .wallet-address {
+        flex-direction: column;
+        text-align: center;
+        gap: 0.75rem;
+    }
+    
+    .metrics-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .metric-card--highlight {
+        grid-column: 1;
+    }
+    
+    .charts-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .chart-card {
+        padding: 1.5rem;
+    }
+    
+    .advanced-pie-chart__container {
+        width: 250px;
+        height: 250px;
+    }
+    
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .nft-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .nft-card__image-container {
+        height: 250px;
+        padding: 1.5rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .stats-hero__title {
+        font-size: 2rem;
+    }
+    
+    .metric-card {
+        padding: 1.5rem;
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .stat-item {
+        padding: 1rem;
+    }
+    
+    .advanced-pie-chart__container {
+        width: 200px;
+        height: 200px;
+    }
+    
+    .advanced-pie-chart__main-value {
+        font-size: 1.4rem;
+    }
+    
+    .nft-card__links {
+        flex-direction: column;
+    }
+    
+    .nft-card__link {
+        min-width: auto;
+    }
+}

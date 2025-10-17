@@ -1,0 +1,412 @@
+.nft-gifts {
+  padding: 6rem 2rem;
+  background: var(--bg-primary);
+  position: relative;
+}
+
+.nft-gifts::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--accent-cyan), transparent);
+}
+
+.nft-gifts__container {
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.nft-gifts__header {
+  text-align: center;
+  margin-bottom: 4rem;
+}
+
+.nft-gifts__title {
+  font-size: 3rem;
+  margin-bottom: 1rem;
+  background: linear-gradient(135deg, var(--accent-purple), var(--accent-pink));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-weight: 800;
+}
+
+.nft-gifts__subtitle {
+  color: var(--text-secondary);
+  font-size: 1.3rem;
+  font-weight: 300;
+  margin-bottom: 2rem;
+}
+
+.nft-gifts__stats {
+  display: flex;
+  justify-content: center;
+  gap: 3rem;
+  margin-top: 2rem;
+  flex-wrap: wrap;
+}
+
+.nft-gifts__stat {
+  text-align: center;
+  padding: 2rem 3rem;
+  background: var(--bg-card);
+  border-radius: 20px;
+  border: 2px solid rgba(139, 92, 246, 0.2);
+  backdrop-filter: blur(10px);
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.nft-gifts__stat::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--accent-purple), var(--accent-cyan));
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.nft-gifts__stat:hover::before {
+  opacity: 1;
+}
+
+.nft-gifts__stat:hover {
+  border-color: var(--accent-purple);
+  box-shadow: var(--glow-purple);
+  transform: translateY(-5px);
+}
+
+.nft-gifts__stat-value {
+  font-size: 2.5rem;
+  font-weight: 800;
+  background: linear-gradient(135deg, var(--accent-teal), var(--accent-cyan));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 0.5rem;
+  line-height: 1;
+}
+
+.nft-gifts__stat-label {
+  color: var(--text-secondary);
+  font-size: 1.1rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.nft-gifts__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+  gap: 2.5rem;
+  margin-top: 3rem;
+}
+
+.nft-gifts__loading {
+  text-align: center;
+  grid-column: 1 / -1;
+  padding: 4rem;
+  color: var(--text-secondary);
+  font-size: 1.3rem;
+}
+
+/* Карточки NFT подарков */
+.nft-gift-card {
+  background: var(--bg-card);
+  border-radius: 25px;
+  padding: 2rem;
+  border: 2px solid rgba(139, 92, 246, 0.2);
+  transition: all 0.3s ease;
+  backdrop-filter: blur(10px);
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  height: fit-content;
+}
+
+.nft-gift-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--accent-purple), var(--accent-cyan));
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.nft-gift-card:hover::before {
+  opacity: 1;
+}
+
+.nft-gift-card:hover {
+  border-color: var(--accent-purple);
+  box-shadow: var(--glow-purple);
+  transform: translateY(-8px);
+}
+
+.nft-gift-card__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: start;
+  margin-bottom: 1.5rem;
+}
+
+.nft-gift-card__title {
+  font-size: 1.5rem;
+  color: var(--text-primary);
+  margin: 0;
+  font-weight: 700;
+}
+
+.nft-gift-card__rarity {
+  padding: 0.6rem 1.2rem;
+  border-radius: 25px;
+  font-size: 0.8rem;
+  font-weight: bold;
+  text-transform: uppercase;
+  border: 2px solid;
+  letter-spacing: 0.5px;
+}
+
+.nft-gift-card__rarity_common {
+  background: linear-gradient(135deg, #6B7280, #9CA3AF);
+  color: white;
+  border-color: #6B7280;
+}
+
+.nft-gift-card__rarity_rare {
+  background: linear-gradient(135deg, var(--accent-teal), var(--accent-cyan));
+  color: white;
+  border-color: var(--accent-teal);
+}
+
+.nft-gift-card__rarity_epic {
+  background: linear-gradient(135deg, var(--accent-purple), var(--accent-pink));
+  color: white;
+  border-color: var(--accent-purple);
+}
+
+.nft-gift-card__rarity_legendary {
+  background: linear-gradient(135deg, #FFD700, #FFA500);
+  color: black;
+  border-color: #FFD700;
+}
+
+/* Контейнер для изображения */
+.nft-gift-card__image-container {
+  position: relative;
+  border-radius: 20px;
+  overflow: hidden;
+  margin-bottom: 1.5rem;
+  background: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 280px;
+  border: 2px solid rgba(139, 92, 246, 0.1);
+}
+
+.nft-gift-card__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.nft-gift-card__attributes {
+  margin-bottom: 1.5rem;
+  background: rgba(139, 92, 246, 0.05);
+  border-radius: 15px;
+  padding: 1.5rem;
+  border: 1px solid rgba(139, 92, 246, 0.1);
+}
+
+.nft-gift-card__attribute {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+  font-size: 1rem;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid rgba(139, 92, 246, 0.1);
+}
+
+.nft-gift-card__attribute:last-child {
+  border-bottom: none;
+  margin-bottom: 0;
+}
+
+.nft-gift-card__attribute-label {
+  color: var(--text-secondary);
+  font-weight: 500;
+  flex-shrink: 0;
+  font-size: 0.95rem;
+}
+
+.nft-gift-card__attribute-value {
+  color: var(--text-primary);
+  font-weight: 600;
+  text-align: right;
+  flex: 1;
+  margin-left: 1rem;
+  font-size: 0.95rem;
+}
+
+/* Блок ценности */
+.nft-gift-card__value {
+  background: linear-gradient(135deg, rgba(6, 214, 160, 0.15), rgba(0, 212, 255, 0.15));
+  border-radius: 15px;
+  padding: 1.5rem;
+  text-align: center;
+  border: 2px solid rgba(6, 214, 160, 0.3);
+  position: relative;
+  overflow: hidden;
+}
+
+.nft-gift-card__value::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(135deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.nft-gift-card__value:hover::before {
+  opacity: 1;
+}
+
+.nft-gift-card__value-label {
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  margin-bottom: 0.75rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  position: relative;
+  z-index: 2;
+}
+
+.nft-gift-card__value-amount {
+  color: var(--accent-teal);
+  font-size: 1.5rem;
+  font-weight: 800;
+  position: relative;
+  z-index: 2;
+  text-shadow: 0 0 10px rgba(6, 214, 160, 0.5);
+}
+
+/* Адаптивность */
+@media (max-width: 768px) {
+  .nft-gifts {
+    padding: 4rem 1rem;
+  }
+  
+  .nft-gifts__title {
+    font-size: 2.2rem;
+  }
+  
+  .nft-gifts__grid {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+  
+  .nft-gifts__stats {
+    gap: 1.5rem;
+  }
+  
+  .nft-gifts__stat {
+    padding: 1.5rem 2rem;
+  }
+  
+  .nft-gifts__stat-value {
+    font-size: 2rem;
+  }
+  
+  .nft-gift-card {
+    padding: 1.5rem;
+  }
+  
+  .nft-gift-card__image-container {
+    min-height: 240px;
+  }
+  
+  .nft-gift-card__title {
+    font-size: 1.3rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .nft-gifts__header {
+    margin-bottom: 3rem;
+  }
+  
+  .nft-gifts__title {
+    font-size: 1.8rem;
+  }
+  
+  .nft-gifts__subtitle {
+    font-size: 1.1rem;
+  }
+  
+  .nft-gifts__stats {
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+  }
+  
+  .nft-gifts__stat {
+    width: 100%;
+    max-width: 280px;
+    padding: 1.5rem;
+  }
+  
+  .nft-gift-card__attributes {
+    padding: 1rem;
+  }
+  
+  .nft-gift-card__value {
+    padding: 1.25rem;
+  }
+  
+  .nft-gift-card__value-amount {
+    font-size: 1.3rem;
+  }
+}
+
+/* Анимации для появления карточек */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.nft-gift-card {
+  animation: fadeInUp 0.6s ease forwards;
+}
+
+.nft-gift-card:nth-child(1) { animation-delay: 0.1s; }
+.nft-gift-card:nth-child(2) { animation-delay: 0.2s; }
+.nft-gift-card:nth-child(3) { animation-delay: 0.3s; }
+.nft-gift-card:nth-child(4) { animation-delay: 0.4s; }
+.nft-gift-card:nth-child(5) { animation-delay: 0.5s; }
+.nft-gift-card:nth-child(6) { animation-delay: 0.6s; }
+.nft-gift-card:nth-child(7) { animation-delay: 0.7s; }
+.nft-gift-card:nth-child(8) { animation-delay: 0.8s; }
+.nft-gift-card:nth-child(9) { animation-delay: 0.9s; }

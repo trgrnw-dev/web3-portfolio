@@ -1,0 +1,294 @@
+.emoji {
+    display: inline-block;
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    vertical-align: middle;
+}
+
+/* Размеры эмодзи */
+.emoji--small {
+    width: 20px;
+    height: 20px;
+}
+
+.emoji--medium {
+    width: 24px;
+    height: 24px;
+}
+
+.emoji--large {
+    width: 32px;
+    height: 32px;
+}
+
+.emoji--xlarge {
+    width: 48px;
+    height: 48px;
+}
+
+.emoji--xxlarge {
+    width: 64px;
+    height: 64px;
+}
+
+.emoji--icon {
+    width: 70px;
+    height: 70px;
+}
+
+.emoji--bot-icon {
+    width: 80px;
+    height: 80px;
+}
+
+.emoji--crypto {
+    width: 40px;
+    height: 40px;
+}
+
+/* Ссылки на эмодзи */
+.emoji--phone {
+    background-image: url('../images/emojis/Phone.png');
+}
+
+.emoji--lightning {
+    background-image: url('../images/emojis/LightningBolt.png');
+}
+
+.emoji--search {
+    background-image: url('../images/emojis/LeftPointing.png');
+}
+
+.emoji--www {
+    background-image: url('../images/emojis/WWW.png');
+}
+
+.emoji--bell {
+    background-image: url('../images/emojis/Bell.png');
+}
+
+.emoji--clock {
+    background-image: url('../images/emojis/ThreeOClock.png');
+}
+
+.emoji--chart-up {
+    background-image: url('../images/emojis/ChartWithUpwards.png');
+}
+
+.emoji--money-wings {
+    background-image: url('../images/emojis/MoneyWithWings.png');
+}
+
+.emoji--calendar {
+    background-image: url('../images/emojis/Calendar.png');
+}
+
+.emoji--bar-chart {
+    background-image: url('../images/emojis/BarChart.png');
+}
+
+.emoji--chart-down {
+    background-image: url('../images/emojis/ChartWithDownwards.png');
+}
+
+.emoji--money-bag {
+    background-image: url('../images/emojis/MoneyBag.png');
+}
+
+.emoji--person {
+    background-image: url('../images/emojis/Trgrnw.png');
+}
+
+.emoji--speech {
+    background-image: url('../images/emojis/SpeechBalloon.png');
+}
+
+.emoji--gear {
+    background-image: url('../images/emojis/Gear.png');
+}
+
+.emoji--wrench {
+    background-image: url('../images/emojis/Wrench.png');
+}
+
+.emoji--cloud {
+    background-image: url('../images/emojis/Cloud.png');
+}
+
+.emoji--whale {
+    background-image: url('../images/emojis/SpoutingWhale.png');
+}
+
+.emoji--briefcase {
+    background-image: url('../images/emojis/Briefcase.png');
+}
+
+.emoji--scroll {
+    background-image: url('../images/emojis/Scroll.png');
+}
+
+.emoji--palette {
+    background-image: url('../images/emojis/ArtistPalette.png');
+}
+
+.emoji--red-circle {
+    background-image: url('../images/emojis/RedCircle.png');
+}
+
+.emoji--cabinet {
+    background-image: url('../images/emojis/FileCabinet.png');
+}
+
+.emoji--robot {
+    background-image: url('../images/emojis/Robot.png');
+}
+
+.emoji--snake {
+    background-image: url('../images/emojis/Snake.png');
+}
+
+.emoji--busts {
+    background-image: url('../images/emojis/Busts.png');
+}
+
+.emoji--clipboard {
+    background-image: url('../images/emojis/Clipboard.png');
+}
+
+.emoji--shield {
+    background-image: url('../images/emojis/Shield.png');
+}
+
+.emoji--rocket {
+    background-image: url('../images/emojis/Rocket.png');
+}
+
+.emoji--star {
+    background-image: url('../images/emojis/Star.png');
+}
+
+.emoji--check {
+    background-image: url('../images/emojis/CheckMark.png');
+}
+
+.emoji--paperclip {
+    background-image: url('../images/emojis/Peperclip.png');
+}
+
+/* Крипто иконки */
+.emoji--btc {
+    background-image: url('../images/emojis/btc.png');
+}
+
+.emoji--eth {
+    background-image: url('../images/emojis/eth.png');
+}
+
+.emoji--ton {
+    background-image: url('../images/emojis/ton.png');
+}
+
+.hero__tg-icon,
+.metric-card__icon,
+.stat-item__icon,
+.bot-card__icon,
+.technology-item__icon,
+.feature-tag__icon,
+.bot-feature__icon,
+.project-link__icon,
+.bot-button__icon,
+.cta-button__icon,
+.crypto-stat__icon,
+.nft-card__link::before {
+    font-size: 0 !important;
+}
+
+.hero__tg-icon {
+    width: 24px;
+    height: 24px;
+}
+
+.metric-card__icon {
+    width: 70px;
+    height: 70px;
+}
+
+.stat-item__icon {
+    width: 60px;
+    height: 60px;
+}
+
+.bot-card__icon {
+    width: 80px;
+    height: 80px;
+}
+
+.technology-item__icon {
+    width: 30px;
+    height: 30px;
+}
+
+.feature-tag__icon {
+    width: 20px;
+    height: 20px;
+    margin-right: 8px;
+}
+
+.bot-feature__icon {
+    width: 20px;
+    height: 20px;
+}
+
+.project-link__icon {
+    width: 20px;
+    height: 20px;
+}
+
+.bot-button__icon {
+    width: 24px;
+    height: 24px;
+}
+
+.cta-button__icon {
+    width: 24px;
+    height: 24px;
+}
+
+.crypto-stat__icon {
+    width: 40px;
+    height: 40px;
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    font-size: 0 !important;
+}
+
+/* Для ссылок в NFT карточках */
+.nft-card__link[href*="getgems"]::before {
+    content: '';
+    width: 16px;
+    height: 16px;
+    display: inline-block;
+    margin-right: 6px;
+    vertical-align: middle;
+}
+
+.nft-card__link[href*="getgems"]::before {
+    background-image: url('../images/emojis/WWW.png');
+    background-size: contain;
+}
+
+.nft-card__link[href*="tonscan"]::before {
+    content: '';
+    width: 16px;
+    height: 16px;
+    display: inline-block;
+    margin-right: 6px;
+    vertical-align: middle;
+}
+
+.nft-card__link[href*="tonscan"]::before {
+    background-image: url('../images/emojis/LeftPointing.png');
+    background-size: contain;
+}

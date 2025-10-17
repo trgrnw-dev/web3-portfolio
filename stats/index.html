@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Статистика Кошелька - Web3 Портфолио</title>
+    <link rel="icon" type="image/png" sizes="32x32" href="../images/icon/icon.png"/>
+    <link rel="icon" type="image/png" sizes="16x16" href="../images/icon/icon.png"/>
+    <link rel="icon" type="image/png" sizes="48x48" href="../images/icon/icon.png"/>
+    <link rel="icon" type="image/png" sizes="192x192" href="../images/icon/icon.png"/>
+    <link rel="apple-touch-icon" type="image/png" sizes="167x167" href="../images/icon/icon.png"/>
+    <link rel="apple-touch-icon" type="image/png" sizes="180x180" href="../images/icon/icon.png"/>
+    <link rel="stylesheet" href="../styles/main.css">
+    <link rel="stylesheet" href="../styles/stats.css">
+    <link rel="stylesheet" href="../styles/emoji.css">
+</head>
+<body class="page">
+    <header class="header">
+        <div class="header__container">
+            <div class="header__logo">
+                <span class="header__logo-text">Web3 Портфолио</span>
+            </div>
+            <nav class="header__nav">
+                <a href="../index.html" class="header__nav-link">Обо мне</a>
+                <a href="index.html" class="header__nav-link header__nav-link_active">Статистика кошелька</a>
+                <a href="../projects/index.html" class="header__nav-link">TG Проекты</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="main">
+        <section class="stats-hero">
+            <div class="stats-hero__container">
+                <h1 class="stats-hero__title">TON Статистика Кошелька</h1>
+                <p class="stats-hero__subtitle">Полная Аналитика Портфеля</p>
+                
+                <div class="wallet-address">
+                    <span class="wallet-address__label">TON Кошелек:</span>
+                    <code class="wallet-address__value">UQCB6hzH6AfkV2_CnKfGhMAfQ2As3QGP6Em3OInTLgRuBVJ4</code>
+                    <button class="wallet-address__copy" onclick="copyWalletAddress()">Копировать</button>
+                </div>
+            </div>
+        </section>
+
+        <section class="wallet-metrics">
+            <div class="wallet-metrics__container">
+                <div class="metrics-grid">
+                    <div class="metric-card metric-card--highlight">
+                        <div class="metric-card__icon emoji emoji--icon emoji--money-bag"></div>
+                        <div class="metric-card__content">
+                            <div class="metric-card__value">116.764799 TON</div>
+                            <div class="metric-card__usd">≈ $274.40</div>
+                            <div class="metric-card__label">Текущий Баланс</div>
+                        </div>
+                        <div class="metric-card__sparkline">
+                            <div class="sparkline" id="balance-sparkline"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="metric-card">
+                        <div class="metric-card__icon emoji emoji--icon emoji--chart-down"></div>
+                        <div class="metric-card__content">
+                            <div class="metric-card__value">922.457028 TON</div>
+                            <div class="metric-card__usd">≈ $2,167.77</div>
+                            <div class="metric-card__label">Всего Получено</div>
+                        </div>
+                    </div>
+                    
+                    <div class="metric-card">
+                        <div class="metric-card__icon emoji emoji--icon emoji--chart-up"></div>
+                        <div class="metric-card__content">
+                            <div class="metric-card__value">805.692229 TON</div>
+                            <div class="metric-card__usd">≈ $1,893.37</div>
+                            <div class="metric-card__label">Всего Потрачено</div>
+                        </div>
+                    </div>
+                    
+                    <div class="metric-card">
+                        <div class="metric-card__icon emoji emoji--icon emoji--bar-chart"></div>
+                        <div class="metric-card__content">
+                            <div class="metric-card__value">233 / 180</div>
+                            <div class="metric-card__usd">Входящие / Исходящие</div>
+                            <div class="metric-card__label">Транзакции</div>
+                            <div class="metric-card__ratio">+53 нетто</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="charts-section">
+            <div class="charts-section__container">
+                <div class="charts-header">
+                    <h2 class="charts-header__title">Аналитика Портфеля</h2>
+                    <p class="charts-header__subtitle">Визуальное представление моего кошелька TON</p>
+                </div>
+                
+                <div class="charts-grid">
+                    <div class="chart-card chart-card--pie">
+                        <div class="chart-card__header">
+                            <h3 class="chart-card__title">Распределение Средств</h3>
+                            <div class="chart-card__total">1,038.221 TON</div>
+                        </div>
+                        <div class="advanced-pie-chart">
+                            <div class="advanced-pie-chart__container">
+                                <svg class="advanced-pie-chart__svg" viewBox="0 0 42 42">
+                                    <circle class="advanced-pie-chart__ring advanced-pie-chart__ring--total" 
+                                            cx="21" cy="21" r="15.9155" 
+                                            stroke-dasharray="100 0"></circle>
+                                    
+                                    <circle class="advanced-pie-chart__ring advanced-pie-chart__ring--received" 
+                                            cx="21" cy="21" r="13.9155" 
+                                            stroke-dasharray="88.8 11.2"></circle>
+                                    
+                                    <circle class="advanced-pie-chart__ring advanced-pie-chart__ring--balance" 
+                                            cx="21" cy="21" r="11.9155" 
+                                            stroke-dasharray="11.2 88.8"></circle>
+                                    
+                                    <circle class="advanced-pie-chart__dot advanced-pie-chart__dot--balance" 
+                                            cx="35.5" cy="21" r="0.8"/>
+                                    <circle class="advanced-pie-chart__dot advanced-pie-chart__dot--received" 
+                                            cx="31.2" cy="10.8" r="0.8"/>
+                                </svg>
+                                
+                                <div class="advanced-pie-chart__center">
+                                    <div class="advanced-pie-chart__main-value">116.76 TON</div>
+                                    <div class="advanced-pie-chart__main-label">Доступно Сейчас</div>
+                                    <div class="advanced-pie-chart__sub-value">$274.40 USD</div>
+                                </div>
+                            </div>
+                            
+                            <div class="advanced-pie-chart__stats">
+                                <div class="advanced-pie-chart__stat">
+                                    <div class="advanced-pie-chart__stat-value">922.46 TON</div>
+                                    <div class="advanced-pie-chart__stat-label">Всего Получено</div>
+                                    <div class="advanced-pie-chart__stat-percent">88.8%</div>
+                                </div>
+                                
+                                <div class="advanced-pie-chart__stat">
+                                    <div class="advanced-pie-chart__stat-value">116.76 TON</div>
+                                    <div class="advanced-pie-chart__stat-label">Текущий Баланс</div>
+                                    <div class="advanced-pie-chart__stat-percent">11.2%</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="chart-card chart-card--activity">
+                        <div class="chart-card__header">
+                            <h3 class="chart-card__title">Поток Транзакций</h3>
+                            <div class="chart-card__period">358 дней</div>
+                        </div>
+                        <div class="advanced-activity-chart">
+                            <div class="advanced-activity-chart__flow">
+                                <div class="flow-section flow-section--incoming">
+                                    <div class="flow-section__header">
+                                        <span class="flow-section__title">Входящие</span>
+                                        <span class="flow-section__value">233 tx</span>
+                                    </div>
+                                    <div class="flow-section__bar">
+                                        <div class="flow-section__fill" style="width: 100%"></div>
+                                        <div class="flow-section__sparkline">
+                                            <div class="sparkline-dot"></div>
+                                            <div class="sparkline-dot"></div>
+                                            <div class="sparkline-dot"></div>
+                                            <div class="sparkline-dot sparkline-dot--peak"></div>
+                                            <div class="sparkline-dot"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="flow-section flow-section--outgoing">
+                                    <div class="flow-section__header">
+                                        <span class="flow-section__title">Исходящие</span>
+                                        <span class="flow-section__value">180 tx</span>
+                                    </div>
+                                    <div class="flow-section__bar">
+                                        <div class="flow-section__fill" style="width: 77%"></div>
+                                        <div class="flow-section__sparkline">
+                                            <div class="sparkline-dot"></div>
+                                            <div class="sparkline-dot sparkline-dot--peak"></div>
+                                            <div class="sparkline-dot"></div>
+                                            <div class="sparkline-dot"></div>
+                                            <div class="sparkline-dot"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="flow-section flow-section--net">
+                                    <div class="flow-section__header">
+                                        <span class="flow-section__title">Чистая Прибыль</span>
+                                        <span class="flow-section__value">+53 tx</span>
+                                    </div>
+                                    <div class="flow-section__bar">
+                                        <div class="flow-section__fill" style="width: 23%"></div>
+                                        <div class="flow-section__badge">+23%</div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="advanced-activity-chart__timeline">
+                                <div class="timeline-marker">
+                                    <div class="timeline-marker__point"></div>
+                                    <div class="timeline-marker__label">Первая TX</div>
+                                    <div class="timeline-marker__date">23.10.2024</div>
+                                </div>
+                                <div class="timeline-marker timeline-marker--current">
+                                    <div class="timeline-marker__point"></div>
+                                    <div class="timeline-marker__label">Активен Сейчас</div>
+                                    <div class="timeline-marker__date">358 дней</div>
+                                </div>
+                                <div class="timeline-marker">
+                                    <div class="timeline-marker__point"></div>
+                                    <div class="timeline-marker__label">Последняя TX</div>
+                                    <div class="timeline-marker__date">16.10.2025</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="detailed-stats">
+            <div class="detailed-stats__container">
+                <h2 class="detailed-stats__title">Детальная Статистика</h2>
+                
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <div class="stat-item__icon emoji emoji--icon emoji--calendar"></div>
+                        <div class="stat-item__content">
+                            <div class="stat-item__value">358 дней</div>
+                            <div class="stat-item__label">Кошелек Активен</div>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-item">
+                        <div class="stat-item__icon emoji emoji--icon emoji--lightning"></div>
+                        <div class="stat-item__content">
+                            <div class="stat-item__value">94.572 TON</div>
+                            <div class="stat-item__usd">≈ $222.24</div>
+                            <div class="stat-item__label">Крупнейший Депозит</div>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-item">
+                        <div class="stat-item__icon emoji emoji--icon emoji--money-wings"></div>
+                        <div class="stat-item__content">
+                            <div class="stat-item__value">73.500 TON</div>
+                            <div class="stat-item__usd">≈ $172.73</div>
+                            <div class="stat-item__label">Крупнейший Вывод</div>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-item">
+                        <div class="stat-item__icon emoji emoji--icon emoji--chart-up"></div>
+                        <div class="stat-item__content">
+                            <div class="stat-item__value">1.15 TON/день</div>
+                            <div class="stat-item__usd">≈ $2.70/день</div>
+                            <div class="stat-item__label">Средний Дневной Поток</div>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-item">
+                        <div class="stat-item__icon emoji emoji--icon emoji--clock"></div>
+                        <div class="stat-item__content">
+                            <div class="stat-item__value">23.10.2024</div>
+                            <div class="stat-item__label">Первая Транзакция</div>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-item">
+                        <div class="stat-item__icon emoji emoji--icon emoji--bell"></div>
+                        <div class="stat-item__content">
+                            <div class="stat-item__value">16.10.2025</div>
+                            <div class="stat-item__label">Последняя Транзакция</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="nft-collections">
+            <div class="nft-collections__container">
+                <h2 class="nft-collections__title">NFT Коллекции</h2>
+                <p class="nft-collections__subtitle">Цифровые активы в блокчейне TON</p>
+                
+                <div class="nft-grid">
+                    <div class="nft-card">
+                        <div class="nft-card__image-container">
+                            <div class="nft-card__image-wrapper">
+                                <img src="../images/tokens/walletdubai.ton.png" 
+                                     alt="TON DNS Domain" class="nft-card__image">
+                            </div>
+                            <div class="nft-card__glow"></div>
+                            <div class="nft-card__badge">DNS</div>
+                        </div>
+                        <div class="nft-card__content">
+                            <h3 class="nft-card__title">walletdubai.ton</h3>
+                            <div class="nft-card__collection">TON DNS Domains</div>
+                            <div class="nft-card__description">Доменное имя в блокчейне</div>
+                            <div class="nft-card__links">
+                                <a href="https://getgems.io/collection/tonbrowsersoon" class="nft-card__link" target="_blank">
+                                    Коллекция
+                                </a>
+                                <a href="https://tonscan.org/ru/nft/EQBj37FTqNwvtZ1heXgdFFq153IGJaGSzKyzEQcrC1f4fvw4" 
+                                   class="nft-card__link nft-card__link--secondary" target="_blank">
+                                    Детали
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="nft-card">
+                        <div class="nft-card__image-container">
+                            <div class="nft-card__image-wrapper">
+                                <img src="../images/tokens/w204brabus.jpg" 
+                                     alt="Telegram Username" class="nft-card__image">
+                            </div>
+                            <div class="nft-card__glow"></div>
+                            <div class="nft-card__badge">TG User</div>
+                        </div>
+                        <div class="nft-card__content">
+                            <h3 class="nft-card__title">@w204brabus</h3>
+                            <div class="nft-card__collection">Telegram Usernames</div>
+                            <div class="nft-card__description">Премиум юзернейм</div>
+                            <div class="nft-card__links">
+                                <a href="https://getgems.io/collection/EQCA14o1-VWhS2efqoh_9M1b_A9DtKTuoqfmkn83AbJzwnPi" 
+                                   class="nft-card__link" target="_blank">
+                                    Коллекция
+                                </a>
+                                <a href="https://tonscan.org/ru/nft/EQA_rLOz8aBKC8R0YMZ2AmBb3iOWOM_9A5S4D7O_sT0glMb_" 
+                                   class="nft-card__link nft-card__link--secondary" target="_blank">
+                                    Детали
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="nft-card">
+                        <div class="nft-card__image-container">
+                            <div class="nft-card__image-wrapper">
+                                <img src="../images/tokens/notarab.jpg" 
+                                     alt="Telegram Username" class="nft-card__image">
+                            </div>
+                            <div class="nft-card__glow"></div>
+                            <div class="nft-card__badge">TG User</div>
+                        </div>
+                        <div class="nft-card__content">
+                            <h3 class="nft-card__title">@notarab</h3>
+                            <div class="nft-card__collection">Telegram Usernames</div>
+                            <div class="nft-card__description">Премиум юзернейм</div>
+                            <div class="nft-card__links">
+                                <a href="https://getgems.io/collection/EQCA14o1-VWhS2efqoh_9M1b_A9DtKTuoqfmkn83AbJzwnPi" 
+                                   class="nft-card__link" target="_blank">
+                                    Коллекция
+                                </a>
+                                <a href="https://tonscan.org/ru/nft/EQA2oONpvrHbGNUL027gvelPa2a2fIEKBpVJ28Rb1HSCcd6v" 
+                                   class="nft-card__link nft-card__link--secondary" target="_blank">
+                                    Детали
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="nft-card">
+                        <div class="nft-card__image-container">
+                            <div class="nft-card__image-wrapper">
+                                <img src="../images/tokens/BRADKI.meme.png" 
+                                     alt="BRADKI.meme NFT" class="nft-card__image">
+                            </div>
+                            <div class="nft-card__glow"></div>
+                            <div class="nft-card__badge">Meme</div>
+                        </div>
+                        <div class="nft-card__content">
+                            <h3 class="nft-card__title">Tosik Krivoust</h3>
+                            <div class="nft-card__collection">BRADKI.meme</div>
+                            <div class="nft-card__description">Коллекционный мем NFT</div>
+                            <div class="nft-card__links">
+                                <a href="https://tonscan.org/ru/collection/EQDL6yfYzDOyii8Lzx6nMVXMoa3eSg_REozWiMMM3AHb4XET" 
+                                   class="nft-card__link" target="_blank">
+                                    Коллекция
+                                </a>
+                                <a href="https://tonscan.org/ru/nft/EQBklCeChX99R2iG7KWJBcP1wKhtCrxnrMGQq8dRbnKskFXp" 
+                                   class="nft-card__link nft-card__link--secondary" target="_blank">
+                                    Детали
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="footer__container">
+            <div class="footer__copyright">© 2024 Web3 Портфолио</div>
+            <div class="footer__links">
+                <a href="https://github.com/trgrnw-dev" class="footer__link" target="_blank">GitHub</a>
+                <a href="https://t.me/notarab" class="footer__link" target="_blank">Telegram</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../scripts/stats.js"></script>
+</body>
+</html>
